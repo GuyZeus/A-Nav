@@ -1,12 +1,13 @@
 # GuyZeus 导航
 
 个人浏览器起始页：5 组共 24 个常用站点、三引擎搜索、深浅主题、实时时钟与键盘快捷键。
-纯静态实现，全部逻辑在单文件 `index.html` 中，无框架、无构建步骤、无后端、无第三方 CDN 依赖。
+纯静态实现，全部逻辑在单文件 `index.html` 中，无框架、无构建步骤、无后端、无第三方 CDN 依赖；
+`scripts/build-publish.mjs` 只是可选的本地发布清单核对工具，不参与页面运行。
 
 ## 本地预览
 
-- 直接双击打开 `index.html` 即可（图标为相对路径，`file://` 下正常工作）。
-- 如需模拟真实部署环境，可在仓库根目录起一个静态服务器后访问，例如：
+- 直接双击打开 `index.html` 即可（图标为相对路径，`file://` 下正常工作）；
+- 或在本仓库根目录起一个静态服务器，例如：
   `python -m http.server 8080` → <http://localhost:8080/>
 
 ## 新增 / 删除一个导航项
@@ -28,7 +29,7 @@
 
 ## 主题
 
-- 默认跟随系统偏好；`?theme=dark` / `?theme=light` 可强制指定（写入地址栏参数即可）；
+- 默认跟随系统偏好；`?theme=dark` / `?theme=light` 可在地址栏强制指定；
 - 手动切换后写入 `localStorage`，下次打开沿用。
 
 ## localStorage 键
@@ -40,28 +41,26 @@
 
 读写均已包裹 `try/catch`：隐私模式等存储不可用场景下自动退回默认值，不阻断页面。
 
-## 发布与开发产物目录约定
+## 发布与开发产物
 
-**发布内容（仅此 4 项）**：`index.html`、`icon/`、`robots.txt`、`sitemap.xml`。
+线上托管为 EdgeOne Makers，**推送到 `main` 即自动部署**，通常数秒内生效；无需手动发布，
+也无需在控制台修改输出目录（2026-12-10 实测：推送后根页随即更新，线上内容哈希与新提交一致）。
 
-**开发产物（不得发布）**：
+部署范围是**仓库中已提交的内容**：
 
-- `_backup/`：v1/v2 旧版页面备份；
-- `_shots/`：截图与 QA 报告（报告 JSON 含本地绝对路径，属环境信息）；
-- `README.md`、`scripts/`：仓库文档与工具，无需上线。
+- 会上线：`index.html`、`icon/`、`robots.txt`、`sitemap.xml`；
+  `README.md` 与 `scripts/` 等已提交文件同样可被直接访问（实测 200），其中不含敏感信息。
+- 不会上线：`.gitignore` 中未跟踪的目录（`_backup/`、`_shots/`、`dist/`）。
+  `_backup/` 与 `_shots/` 已于 2026-12-10 取消跟踪，线上对应 URL 现返回 404（实测）。
 
-发布目录通过脚本生成，避免遗漏或误传：
+因此新增截图、QA 报告等开发产物时，直接放进 `_shots/`（或其它被忽略的目录）即可，
+不要提交——「不进 git 即不上线」。
 
-```bash
-node scripts/build-publish.mjs   # 生成 dist/，仅包含上述 4 项发布内容
-```
+### 可选的发布集合核对
 
-线上托管为 EdgeOne Makers。需在控制台将发布目录/输出目录指向 `dist/`
-（一次性设置），或等效地配置排除 `_backup/`、`_shots/` 后重新部署。
-
-注意：`_backup/`、`_shots/` 已被 git 跟踪，`.gitignore` 不会让它们脱离版本库。
-如确认不再需要入库，须由仓库所有者执行 `git rm -r --cached _backup _shots`
-并提交后才会生效。
+`node scripts/build-publish.mjs` 会在本地生成 `dist/`，仅包含
+`index.html`、`icon/`、`robots.txt`、`sitemap.xml`，用于核对发布清单，
+或未来需要「白名单发布」时配合托管平台使用。它不是部署必需步骤；`dist/` 已在 `.gitignore` 中。
 
 ## 许可证
 
