@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 开发产物：若旧部署中仍存在，禁止搜索引擎收录
+Disallow: /_backup/
+Disallow: /_shots/
+
+Sitemap: https://nav.guyzeus.top/sitemap.xml

@@ -1,0 +1,10 @@
+# 开发与 QA 产物，不属于线上发布内容
+_backup/
+_shots/
+dist/
+
+# 本地环境与系统文件
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
