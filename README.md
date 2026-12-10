@@ -48,7 +48,7 @@
 
 部署范围是**仓库中已提交的内容**：
 
-- 会上线：`index.html`、`icon/`、`robots.txt`、`sitemap.xml`；
+- 会上线：`index.html`、`icon/`、`robots.txt`、`sitemap.xml`、`LICENSE`；
   `README.md` 与 `scripts/` 等已提交文件同样可被直接访问（实测 200），其中不含敏感信息。
 - 不会上线：`.gitignore` 中未跟踪的目录（`_backup/`、`_shots/`、`dist/`）。
   `_backup/` 与 `_shots/` 已于 2026-12-10 取消跟踪，线上对应 URL 现返回 404（实测）。
@@ -59,9 +59,9 @@
 ### 可选的发布集合核对
 
 `node scripts/build-publish.mjs` 会在本地生成 `dist/`，仅包含
-`index.html`、`icon/`、`robots.txt`、`sitemap.xml`，用于核对发布清单，
+`index.html`、`icon/`、`robots.txt`、`sitemap.xml`、`LICENSE`，用于核对发布清单，
 或未来需要「白名单发布」时配合托管平台使用。它不是部署必需步骤；`dist/` 已在 `.gitignore` 中。
 
 ## 许可证
 
-未指定，待仓库所有者决定。
+本项目以 [MIT License](LICENSE) 授权，版权声明：`Copyright (c) 2026 GuyZeus`。
