@@ -39,7 +39,7 @@
             --accent-soft: #e4f3ef;
             --accent-ink: #0a5d50;
             --chip: #eef1f4;
-            --bar: rgba(255, 255, 255, 0.9);
+            --bar: #ffffff;
             --glow: rgba(14, 124, 107, 0.07);
             --shadow: 0 6px 18px rgba(30, 36, 43, 0.08);
             --shadow-lg: 0 10px 28px rgba(30, 36, 43, 0.12);
@@ -57,7 +57,7 @@
             --accent-soft: #1e3a33;
             --accent-ink: #7fd9c6;
             --chip: #242c34;
-            --bar: rgba(20, 24, 29, 0.9);
+            --bar: #1d232a;
             --glow: rgba(53, 179, 156, 0.09);
             --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
             --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.5);
@@ -69,9 +69,7 @@
 
         body {
             margin: 0;
-            background:
-                radial-gradient(1100px 480px at 50% -120px, var(--glow), transparent 70%),
-                var(--bg);
+            background: var(--bg);
             color: var(--ink);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
                 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
@@ -94,8 +92,6 @@
             height: var(--header-h);
             padding: 0 20px;
             background: var(--bar);
-            -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--line);
         }
 
@@ -167,7 +163,7 @@
             color: var(--muted);
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 999px;
+            border-radius: 6px;
             padding: 6px 16px;
             cursor: pointer;
             transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -185,7 +181,7 @@
             gap: 8px;
             background: var(--surface);
             border: 1.5px solid var(--line);
-            border-radius: 12px;
+            border-radius: 6px;
             padding: 0 8px 0 16px;
             height: 50px;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -259,7 +255,7 @@
             color: var(--muted);
             border: 1px solid var(--line);
             background: var(--surface);
-            border-radius: 999px;
+            border-radius: 6px;
             padding: 5px 12px;
             transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
         }
@@ -277,7 +273,9 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            margin: 0 0 12px;
+            margin: 0 0 6px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--line);
             font-size: 15px;
             font-weight: 600;
             color: var(--ink);
@@ -310,7 +308,7 @@
             border: 1px solid var(--line);
             border-radius: var(--radius);
             text-align: center;
-            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            transition: border-color 0.15s ease;
         }
 
         .tile img {
@@ -318,7 +316,7 @@
             height: 46px;
             padding: 5px;
             background: var(--chip);
-            border-radius: 12px;
+            border-radius: 6px;
             object-fit: contain;
             flex: none;
             transition: background-color 0.15s ease;
@@ -341,8 +339,6 @@
 
         .tile:hover {
             border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
         }
 
         .tile:hover img { background: var(--accent-soft); }
