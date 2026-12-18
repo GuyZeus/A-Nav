@@ -438,59 +438,7 @@
             <a href="#sec-other" title="快捷键 5">其他</a>
         </nav>
 
-        <section class="group" id="sec-study" aria-labelledby="h-study">
-            <h2 id="h-study">校园学习</h2>
-            <div class="grid">
-                <a class="tile" href="https://i.chaoxing.com" target="_blank" rel="noopener noreferrer"><img src="icon/超星学习通.svg" alt=""><span>学习通</span></a>
-                <a class="tile" href="https://www.chsi.com.cn/" target="_blank" rel="noopener noreferrer"><img src="icon/学信网.svg" alt=""><span>学信网</span></a>
-                <a class="tile" href="https://yz.chsi.com.cn/" target="_blank" rel="noopener noreferrer"><img src="icon/研招网.svg" alt=""><span>研招网</span></a>
-                <a class="tile" href="https://cet-bm.neea.edu.cn/" target="_blank" rel="noopener noreferrer"><img src="icon/四六级.svg" alt=""><span>四六级考试</span></a>
-                <a class="tile" href="https://www.icourse163.org/" target="_blank" rel="noopener noreferrer"><img src="icon/中国大学MOOC.svg" alt=""><span>中国大学MOOC</span></a>
-                <a class="tile" href="https://www.scc.edu.cn/" target="_blank" rel="noopener noreferrer"><img src="icon/学校官网.svg" alt=""><span>苏百官网</span></a>
-            </div>
-        </section>
-
-        <section class="group" id="sec-tech" aria-labelledby="h-tech">
-            <h2 id="h-tech">硬件/技术</h2>
-            <div class="grid two">
-                <a class="tile" href="https://zhuangit.ababtools.com/" target="_blank" rel="noopener noreferrer"><img src="icon/装个机.svg" alt=""><span>装个机</span></a>
-                <a class="tile" href="https://github.com/" target="_blank" rel="noopener noreferrer"><img src="icon/github.svg" alt=""><span>GitHub</span></a>
-                <a class="tile" href="https://mail.qq.com/" target="_blank" rel="noopener noreferrer"><img src="icon/QQ邮箱.svg" alt=""><span>QQ邮箱</span></a>
-                <a class="tile" href="https://mitu.chandao.net/" target="_blank" rel="noopener noreferrer"><img src="icon/mitu.svg" alt=""><span>禅道</span></a>
-                <a class="tile" href="https://www.doubao.com" target="_blank" rel="noopener noreferrer"><img src="icon/豆包.svg" alt=""><span>豆包</span></a>
-                <a class="tile" href="https://kimi.moonshot.cn" target="_blank" rel="noopener noreferrer"><img src="icon/kimi.svg" alt=""><span>Kimi</span></a>
-                <a class="tile" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><img src="icon/deepseek.svg" alt=""><span>DeepSeek</span></a>
-            </div>
-        </section>
-
-        <section class="group" id="sec-social" aria-labelledby="h-social">
-            <h2 id="h-social">娱乐社交</h2>
-            <div class="grid two">
-                <a class="tile" href="https://www.douyin.com" target="_blank" rel="noopener noreferrer"><img src="icon/抖音.svg" alt=""><span>抖音</span></a>
-                <a class="tile" href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer"><img src="icon/哔哩哔哩.svg" alt=""><span>哔哩哔哩</span></a>
-                <a class="tile" href="https://www.zhihu.com" target="_blank" rel="noopener noreferrer"><img src="icon/知乎.svg" alt=""><span>知乎</span></a>
-                <a class="tile" href="https://www.weibo.com" target="_blank" rel="noopener noreferrer"><img src="icon/微博.svg" alt=""><span>微博</span></a>
-            </div>
-        </section>
-
-        <section class="group" id="sec-shop" aria-labelledby="h-shop">
-            <h2 id="h-shop">购物平台</h2>
-            <div class="grid">
-                <a class="tile" href="https://www.taobao.com" target="_blank" rel="noopener noreferrer"><img src="icon/淘宝.svg" alt=""><span>淘宝</span></a>
-                <a class="tile" href="https://www.jd.com" target="_blank" rel="noopener noreferrer"><img src="icon/京东.svg" alt=""><span>京东</span></a>
-                <a class="tile" href="https://www.tmall.com" target="_blank" rel="noopener noreferrer"><img src="icon/天猫.svg" alt=""><span>天猫</span></a>
-            </div>
-        </section>
-
-        <section class="group" id="sec-other" aria-labelledby="h-other">
-            <h2 id="h-other">其他工具</h2>
-            <div class="grid">
-                <a class="tile" href="https://blog.guyzeus.top/" target="_blank" rel="noopener noreferrer"><img src="icon/博客.svg" alt=""><span>博客</span></a>
-                <a class="tile" href="https://www.timxy.com" target="_blank" rel="noopener noreferrer"><img src="icon/官网.svg" alt=""><span>GuyZeus 官网</span></a>
-                <a class="tile" href="https://video.timxy.com/" target="_blank" rel="noopener noreferrer"><img src="icon/视频网站.svg" alt=""><span>GuyZeus 视频</span></a>
-            </div>
-        </section>
-
+        <!-- 分组与站点卡片由页尾脚本按 GROUPS 数据渲染 -->
     </main>
 
     <footer>
@@ -498,6 +446,101 @@
     </footer>
 
     <script>
+        // ===== 分组与站点数据（增删站点只改这里） =====
+        // two: true 表示移动端按 2 列排布（4 卡组与 7 卡组，避免 3+1 孤卡）
+        const GROUPS = [
+            {
+                id: 'study', title: '校园学习',
+                items: [
+                    { name: '学习通', href: 'https://i.chaoxing.com', icon: 'icon/超星学习通.svg' },
+                    { name: '学信网', href: 'https://www.chsi.com.cn/', icon: 'icon/学信网.svg' },
+                    { name: '研招网', href: 'https://yz.chsi.com.cn/', icon: 'icon/研招网.svg' },
+                    { name: '四六级考试', href: 'https://cet-bm.neea.edu.cn/', icon: 'icon/四六级.svg' },
+                    { name: '中国大学MOOC', href: 'https://www.icourse163.org/', icon: 'icon/中国大学MOOC.svg' },
+                    { name: '苏百官网', href: 'https://www.scc.edu.cn/', icon: 'icon/学校官网.svg' }
+                ]
+            },
+            {
+                id: 'tech', title: '硬件/技术', two: true,
+                items: [
+                    { name: '装个机', href: 'https://zhuangit.ababtools.com/', icon: 'icon/装个机.svg' },
+                    { name: 'GitHub', href: 'https://github.com/', icon: 'icon/github.svg' },
+                    { name: 'QQ邮箱', href: 'https://mail.qq.com/', icon: 'icon/QQ邮箱.svg' },
+                    { name: '禅道', href: 'https://mitu.chandao.net/', icon: 'icon/mitu.svg' },
+                    { name: '豆包', href: 'https://www.doubao.com', icon: 'icon/豆包.svg' },
+                    { name: 'Kimi', href: 'https://kimi.moonshot.cn', icon: 'icon/kimi.svg' },
+                    { name: 'DeepSeek', href: 'https://chat.deepseek.com/', icon: 'icon/deepseek.svg' }
+                ]
+            },
+            {
+                id: 'social', title: '娱乐社交', two: true,
+                items: [
+                    { name: '抖音', href: 'https://www.douyin.com', icon: 'icon/抖音.svg' },
+                    { name: '哔哩哔哩', href: 'https://www.bilibili.com', icon: 'icon/哔哩哔哩.svg' },
+                    { name: '知乎', href: 'https://www.zhihu.com', icon: 'icon/知乎.svg' },
+                    { name: '微博', href: 'https://www.weibo.com', icon: 'icon/微博.svg' }
+                ]
+            },
+            {
+                id: 'shop', title: '购物平台',
+                items: [
+                    { name: '淘宝', href: 'https://www.taobao.com', icon: 'icon/淘宝.svg' },
+                    { name: '京东', href: 'https://www.jd.com', icon: 'icon/京东.svg' },
+                    { name: '天猫', href: 'https://www.tmall.com', icon: 'icon/天猫.svg' }
+                ]
+            },
+            {
+                id: 'other', title: '其他工具',
+                items: [
+                    { name: '博客', href: 'https://blog.guyzeus.top/', icon: 'icon/博客.svg' },
+                    { name: 'GuyZeus 官网', href: 'https://www.timxy.com', icon: 'icon/官网.svg' },
+                    { name: 'GuyZeus 视频', href: 'https://video.timxy.com/', icon: 'icon/视频网站.svg' }
+                ]
+            }
+        ];
+
+        // 按 GROUPS 渲染分组与卡片（同步执行，页面其余逻辑依赖这些节点）
+        function renderGroups() {
+            const main = document.querySelector('main.wrap');
+            const frag = document.createDocumentFragment();
+            GROUPS.forEach(function (group) {
+                const section = document.createElement('section');
+                section.className = 'group';
+                section.id = 'sec-' + group.id;
+                section.setAttribute('aria-labelledby', 'h-' + group.id);
+
+                const h2 = document.createElement('h2');
+                h2.id = 'h-' + group.id;
+                h2.textContent = group.title;
+
+                const grid = document.createElement('div');
+                grid.className = group.two ? 'grid two' : 'grid';
+
+                group.items.forEach(function (item) {
+                    const tile = document.createElement('a');
+                    tile.className = 'tile';
+                    tile.setAttribute('href', item.href);
+                    tile.setAttribute('target', '_blank');
+                    tile.setAttribute('rel', 'noopener noreferrer');
+
+                    const img = document.createElement('img');
+                    img.setAttribute('src', item.icon);
+                    img.setAttribute('alt', '');
+
+                    const span = document.createElement('span');
+                    span.textContent = item.name;
+
+                    tile.append(img, span);
+                    grid.appendChild(tile);
+                });
+
+                section.append(h2, grid);
+                frag.appendChild(section);
+            });
+            main.appendChild(frag);
+        }
+        renderGroups();
+
         // ===== 当前时间（移动端用短格式，减少横向占用） =====
         const timeDisplay = document.getElementById('time');
         const isMobile = () => matchMedia('(max-width: 600px)').matches;
@@ -574,7 +617,7 @@
 
         // ===== 键盘快捷路径 =====
         // "/" 聚焦搜索；Esc 清空并失焦；1-5 跳转对应分组
-        const SEC_IDS = ['study', 'tech', 'social', 'shop', 'other'];
+        const SEC_IDS = GROUPS.map(group => group.id);
         document.addEventListener('keydown', function (e) {
             const t = e.target;
             if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') {

@@ -12,20 +12,20 @@
 
 ## 新增 / 删除一个导航项
 
-导航数据硬编码在 `index.html` 的 5 个 `<section class="group">` 区块中（约 441–492 行），
-每张卡片形如：
+导航数据集中在 `index.html` 页尾内联脚本的 `GROUPS` 数组（451–500 行），
+页面加载时由 `renderGroups()` 同步渲染进 `<main>`；每个站点是一个对象：
 
-```html
-<a class="tile" href="https://example.com" target="_blank" rel="noopener noreferrer"><img src="icon/example.svg" alt=""><span>示例</span></a>
+```js
+{ name: '示例', href: 'https://example.com', icon: 'icon/example.svg' }
 ```
 
 1. 将站点图标（SVG）放入 `icon/` 目录；
-2. 在对应分组内复制一行卡片，修改 `href`、`img src` 与 `span` 文字；
-3. 图标仅作装饰，`alt` 保持空字符串（名称已由可见文字提供）；
-4. 外链必须保留 `rel="noopener noreferrer"`。
+2. 在 `GROUPS` 对应分组的 `items` 中增删一条 `{ name, href, icon }`（卡片文字、跳转地址、图标相对路径）；
+3. 图标的 `alt=""`、`target="_blank"` 与 `rel="noopener noreferrer"` 由 `renderGroups()` 统一生成，无需手写；
+4. 移动端按 2 列排布的 4 卡 / 7 卡分组需在分组对象上加 `two: true`（当前为 `tech` 与 `social`）。
 
-增删分组时，还需同步两处：顶部快捷跳转 chips（约 433–439 行）与键盘 `1–5`
-跳组映射 `SEC_IDS`（约 577 行）。
+增删分组时，还需同步顶部快捷跳转 chips（433–439 行）；键盘 `1–5` 跳组映射 `SEC_IDS`
+已由 `GROUPS` 自动派生（620 行），无需再改。
 
 ## 主题
 
