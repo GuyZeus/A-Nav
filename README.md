@@ -25,7 +25,8 @@
 4. 移动端按 2 列排布的 4 卡 / 7 卡分组需在分组对象上加 `two: true`（当前为 `tech` 与 `social`）。
 
 增删分组时，还需同步顶部快捷跳转 chips（433–439 行）；键盘 `1–5` 跳组映射 `SEC_IDS`
-已由 `GROUPS` 自动派生（620 行），无需再改。
+已由 `GROUPS` 自动派生（620 行），无需再改。增删站点导致数量变化时，同步更新本文首行的
+「5 组共 23 个」与 `scripts/ci-check.mjs` 顶部的 `EXPECTED_GROUPS` / `EXPECTED_ITEMS`。
 
 ## 主题
 
@@ -59,8 +60,18 @@
 ### 可选的发布集合核对
 
 `node scripts/build-publish.mjs` 会在本地生成 `dist/`，仅包含
-`index.html`、`icon/`、`robots.txt`、`sitemap.xml`、`LICENSE`，用于核对发布清单，
-或未来需要「白名单发布」时配合托管平台使用。它不是部署必需步骤；`dist/` 已在 `.gitignore` 中。
+`index.html`、`icon/`、`robots.txt`、`sitemap.xml`、`LICENSE`，用于核对发布清单；
+GitHub Pages 镜像工作流（`.github/workflows/pages.yml`）即用它生成发布集。
+它不参与 EdgeOne 主站部署；`dist/` 已在 `.gitignore` 中。
+
+## 持续集成与镜像站
+
+- **CI**（`.github/workflows/ci.yml`）：push 到 `main`、PR 与手动触发时运行 `scripts/ci-check.mjs`
+  与 `scripts/check-links.mjs`——内联脚本语法、`GROUPS` 数据一致性（5 组 23 条、图标存在、
+  `SEC_IDS` 派生、chips 对应）、`dist/` 发布清单核对；外链可达性只输出报告，不阻断构建。
+- **镜像站**：<https://guyzeus.github.io/A-Nav/>，由 `.github/workflows/pages.yml` 将 `dist/`
+  发布集部署到 GitHub Pages（推送 `main` 自动更新）。不设自定义域名（无 `CNAME` 文件），
+  `canonical` 仍指向 <https://nav.guyzeus.top/>（EdgeOne Makers 主站）。
 
 ## 许可证
 
