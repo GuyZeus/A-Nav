@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 静态检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v7
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: 内联脚本语法（node --check）
+        run: node scripts/ci-check.mjs scripts
+
+      - name: 数据一致性（GROUPS / SEC_IDS / chips / 图标）
+        run: node scripts/ci-check.mjs data
+
+      - name: 发布清单核对（build-publish → dist 校验 → 清理）
+        run: node scripts/ci-check.mjs publish
+
+      - name: 链接检查（站内严格，外链仅报告）
+        timeout-minutes: 6
+        run: node scripts/check-links.mjs
